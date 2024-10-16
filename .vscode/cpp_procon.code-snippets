@@ -501,5 +501,9 @@
 	"output_array": {
 		"prefix": "output_array",
 		"body": "rep(i, ${1:a}.size()) cout << ${1:a}[i] << (i+1 == (int)${1:a}.size() ? '${2:\\n}' : '${3: }');"
+	},
+	"YesNo":{
+		"prefix": "yes_no",
+		"body": "void yes_no(bool f, string yes = \"Yes\", string no = \"No\"){cout <<(f?yes:no) << \"\\n\";}"
 	}
 }
