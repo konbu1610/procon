@@ -15,6 +15,9 @@
         "regex": "cpp",
         "valarray": "cpp",
         "ostream": "cpp",
-        "random": "cpp"
-    }
+        "random": "cpp",
+        "iostream": "cpp"
+    },
+    "editor.formatOnSave": true
+
 }
