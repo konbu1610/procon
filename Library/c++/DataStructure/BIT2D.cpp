@@ -5,10 +5,11 @@
 */
 
 // https://kopricky.github.io/code/DataStructure_Advanced/bit_2d.html
+// 
 // add (i, j)
-// sum(i, j) -> [0, i] [0, j]
-// sum(a, b, c, d) -> [a, c] -> (b, d) 
-// 閉区間に注意
+// sum(i, j) -> [0, i] [0, j] !!!!閉区間に注意!!!!
+// sum(a, b, c, d) -> [a, b), [c, d) 
+
 template <typename T>
 class BIT
 {
