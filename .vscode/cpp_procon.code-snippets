@@ -25,6 +25,7 @@
             "",
             "template<typename T> T chmax(T& a, const T& b){return a = (a > b ? a : b);}",
             "template<typename T> T chmin(T& a, const T& b){return a = (a < b ? a : b);}",
+            "void yes_no(bool f, string yes = \"Yes\", string no = \"No\") { cout << (f ? yes : no) << \"\\n\"; }",
             "",
             "int main(){",
             "    $1",
@@ -517,5 +518,19 @@
     "output_double": {
         "prefix": "output_double",
         "body": "cout << fixed << setprecision(15);"
+    },
+    "split_string": {
+        "prefix": "split_string",
+        "body": [
+            "vector<string> split_string(string s, char c) {",
+            "    vector<string> res;",
+            "    stringstream ss(s);",
+            "    string tmp;",
+            "    while (getline(ss, tmp, c)) {",
+            "        res.emplace_back(tmp);",
+            "    }",
+            "    return res;",
+            "}"
+        ]
     }
 }
