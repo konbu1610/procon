@@ -1,7 +1,10 @@
 /*
     RangeSet
     半開区間で管理
-    verify ABC380 E
+    verify
+    ABC380 E
+    yukicoder no.674
+
 */
 
 // hankaikukan
