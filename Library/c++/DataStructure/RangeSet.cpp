@@ -52,6 +52,13 @@ struct RangeSet {
             }
         }
         {
+            auto tmp = get(p.second - 1);
+            if (tmp != NG) {
+                add = merge_range(add, tmp);
+                st.erase(tmp);
+            }
+        }
+        {
             auto tmp = get(p.second);
             if (tmp != NG) {
                 add = merge_range(add, tmp);
@@ -65,9 +72,15 @@ struct RangeSet {
         add(P{ x, x + 1 });
     }
     void erase(const P& p) {
-        auto tmp = get(p.first);
-        if (tmp == NG) return;
-        auto it = st.find(tmp);
+        if (st.empty())return;
+        auto it = st.lower_bound({ p.first, INF });
+        if (it == st.begin()) {
+            if (!isIntersect(p, *it)) return;
+        }
+        else {
+            --it;
+            if (!isIntersect(p, *it)) ++it;
+        }
         while (it != st.end() && isIntersect(p, *it)) {
             auto erase_p = *it;
             if (erase_p.first < p.first) st.emplace(erase_p.first, p.first);
