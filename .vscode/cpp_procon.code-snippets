@@ -522,12 +522,80 @@
     "split_string": {
         "prefix": "split_string",
         "body": [
-            "vector<string> split_string(string s, char c) {",
+            "vector<string> split_string(const string& s, char c = ' ') {",
             "    vector<string> res;",
             "    stringstream ss(s);",
             "    string tmp;",
             "    while (getline(ss, tmp, c)) {",
             "        res.emplace_back(tmp);",
+            "    }",
+            "    return res;",
+            "}"
+        ]
+    },
+    "dx_dy": {
+        "prefix": "dx_dy",
+        "body": [
+            "int dx[] = {0, -1, 0, 1};",
+            "int dy[] = {-1, 0, 1, 0};"
+        ]
+    },
+    "isOutOfRange": {
+        "prefix": "isOutOfRange",
+        "body": [
+            "auto isOutOfRange = [](int ${1:h}, int ${2:w}, int ${3:H}, int ${4:W}) {",
+            "    return ${1:h} < 0 || ${1:h} >= ${3:H} || ${2:w} < 0 || ${2:w} >= ${4:W};",
+            "};"
+        ]
+    },
+    "next_xy": {
+        "prefix": "next_xy",
+        "body": [
+            "rep(i, 4) {",
+            "    int n${1:x} = ${1:x} + dx[i], n${2:y} = ${2:y} + dy[i];",
+            "    if(isOutOfRange(n${2:y}, n${1:x}, ${3:H}, ${4:W})) continue;",
+            "    ${5}",
+            "}"
+        ]
+    },
+    "sort_custom": {
+        "prefix": "sort_custom",
+        "body": "sort(all(${1:v}), [&](auto a, auto b) {return ${2:a < b};});"
+    },
+    "sum2d": {
+        "prefix": "sum2d",
+        "body": [
+            "template<typename T>",
+            "T getSum2D(const vector<vector<T>>& sum, int y1, int y2, int x1, int x2) {",
+            "    // y1--;",
+            "    // x1--;",
+            "    return sum[y2][x2] - sum[y1][x2] - sum[y2][x1] + sum[y1][x1];",
+            "}",
+            "template<typename T>",
+            "void preCalcSum2D(vector<vector<T>>& sum) {",
+            "    int H = sum.size(), W = sum[0].size();",
+            "    for (int i = 1; i < H; i++) {",
+            "        for (int j = 0; j < W; j++) {",
+            "            sum[i][j] += sum[i - 1][j];",
+            "        }",
+            "    }",
+            "    for (int i = 0; i < H; i++) {",
+            "        for (int j = 1; j < W; j++) {",
+            "            sum[i][j] += sum[i][j - 1];",
+            "        }",
+            "    }",
+            "}"
+        ]
+    },
+    "run_length": {
+        "prefix": "run_length",
+        "body": [
+            "//復元はfor(auto&& p: res) s+=string(p.second, p.first);",
+            "vector<pair<char, int>> run_length(const string& s) {",
+            "    vector<pair<char, int>> res;",
+            "    for (auto&& c : s) {",
+            "        if (res.empty() || c != res.back().first) res.emplace_back(c, 1);",
+            "        else res.back().second++;",
             "    }",
             "    return res;",
             "}"
