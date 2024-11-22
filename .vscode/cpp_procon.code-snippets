@@ -600,5 +600,9 @@
             "    return res;",
             "}"
         ]
+    },
+    "output_ans": {
+        "prefix": "output_ans",
+        "body": "cout << ${1:ans} << '\\n';"
     }
 }
