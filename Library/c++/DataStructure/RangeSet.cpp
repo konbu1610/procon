@@ -3,96 +3,89 @@
     半開区間で管理
     verify
     ABC380 E
+    ABC364 F
     yukicoder no.674
 
+    [l, m)と[m, r)をマージしたくない時はintersectのx<=rをx < r にする!!
 */
 
 // hankaikukan
 template<typename T>
 struct RangeSet {
+    map<T, T> mp;
     using P = pair<T, T>;
-    set<P> st;
     const T INF;
     const P NG;
-    RangeSet() :INF(numeric_limits<T>::max() / 2), NG(P(INF, INF)) {}
+    RangeSet() :INF(numeric_limits<T>::max() / 2), NG(INF, INF) {}
 
-    bool isIntersect(const T& x, const P& p) {
-        return p.first <= x && x < p.second;
+    bool intersect(const T& x, const T& l, const T& r) {
+        return l <= x && x <= r;
     }
-    bool isIntersect(const P& p1, const P& p2) {
-        if (p1.first < p2.first) return isIntersect(p2.first, p1);
-        else return isIntersect(p1.first, p2);
+    bool intersect(const T& l, const T& r, const T& L, const T& R) {
+        return intersect(l, L, R) || intersect(L, l, r);
     }
-    bool isExist(const T& x) {
-        auto it = st.lower_bound({ x, INF });
-        if (it == st.begin()) return false;
-        --it;
-        return isIntersect(x, *it);
+    bool intersect(const T& x, const P& p) {
+        return intersect(x, p.first, p.second);
     }
-    P get(const T& x) {
-        if (!isExist(x)) return NG;
-        auto it = st.lower_bound({ x, INF });
-        --it;
-        return *it;
+    bool intersect(const P& p1, const P& p2) {
+        return intersect(p1.first, p1.second, p2.first, p2.second);
     }
-    P merge_range(const P& p1, const P& p2) {
+    P merged_range(const P& p1, const P& p2) {
         return P{ min(p1.first, p2.first), max(p1.second, p2.second) };
     }
+
+    P get(const T& x) {
+        auto it = mp.upper_bound(x);
+        if (it != mp.begin()) {
+            --it;
+            if (x < it->second) return *it;
+        }
+        return NG;
+    }
     void add(const P& p) {
-        P add = p;
-        {
-            auto tmp = get(p.first - 1);
-            if (tmp != NG) {
-                add = merge_range(add, tmp);
-                st.erase(tmp);
+        T l = p.first, r = p.second;
+        auto it = mp.upper_bound(l);
+        if (it != mp.begin()) --it;
+        while (it != mp.end() && it->first <= r) {
+            if (intersect(l, r, it->first, it->second)) {
+                chmin(l, it->first);
+                chmax(r, it->second);
+                it = mp.erase(it);
             }
+            else ++it;
         }
-        {
-            auto tmp = get(p.first);
-            if (tmp != NG) {
-                add = merge_range(add, tmp);
-                st.erase(tmp);
-            }
-        }
-        {
-            auto tmp = get(p.second - 1);
-            if (tmp != NG) {
-                add = merge_range(add, tmp);
-                st.erase(tmp);
-            }
-        }
-        {
-            auto tmp = get(p.second);
-            if (tmp != NG) {
-                add = merge_range(add, tmp);
-                st.erase(tmp);
-            }
-        }
-        erase(add);
-        st.insert(add);
+        mp[l] = r;
     }
     void add(const T& x) {
         add(P{ x, x + 1 });
     }
     void erase(const P& p) {
-        if (st.empty())return;
-        auto it = st.lower_bound({ p.first, INF });
-        if (it == st.begin()) {
-            if (!isIntersect(p, *it)) return;
+        T l = p.first, r = p.second;
+        auto it = mp.upper_bound(l);
+        if (it != mp.begin()) --it;
+        vector<P> adds;
+        while (it != mp.end() && it->first <= r) {
+            if (intersect(l, r, it->first, it->second)) {
+                if (it->first < l) adds.emplace_back(it->first, l);
+                if (r < it->second) adds.emplace_back(r, it->second);
+                it = mp.erase(it);
+            }
+            else ++it;
         }
-        else {
-            --it;
-            if (!isIntersect(p, *it)) ++it;
-        }
-        while (it != st.end() && isIntersect(p, *it)) {
-            auto erase_p = *it;
-            if (erase_p.first < p.first) st.emplace(erase_p.first, p.first);
-            if (p.second < erase_p.second) st.emplace(p.second, erase_p.second);
-            st.erase(erase_p);
-            it = st.upper_bound(erase_p);
-        }
+        for (auto&& a : adds) mp[a.first] = a.second;
     }
     void erase(const T& x) {
         erase({ x, x + 1 });
     }
+    int count_intersect(const P& p) {
+        T l = p.first, r = p.second;
+        int res = 0;
+        auto it = mp.upper_bound(l);
+        if (it != mp.begin()) --it;
+        while (it != mp.end() && it->first < r) {
+            if ((l <= it->first && it->first < r) || (it->first <= l && l < it->second)) res++;
+            ++it;
+        }
+        return res;
+    };
 };
