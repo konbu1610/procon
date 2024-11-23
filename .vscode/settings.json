@@ -27,5 +27,6 @@
         "stack": "cpp",
         "stacktrace": "cpp"
     },
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    // "editor.snippetSuggestions": "top"
 }
