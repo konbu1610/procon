@@ -25,7 +25,14 @@
         "queue": "cpp",
         "set": "cpp",
         "stack": "cpp",
-        "stacktrace": "cpp"
+        "stacktrace": "cpp",
+        "bit": "cpp",
+        "numeric": "cpp",
+        "__locale": "cpp",
+        "__bit_reference": "cpp",
+        "format": "cpp",
+        "generator": "cpp",
+        "text_encoding": "cpp"
     },
     "editor.formatOnSave": true,
     // "editor.snippetSuggestions": "top"

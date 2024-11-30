@@ -127,7 +127,7 @@
     "DEBUG_MODE": {
         "prefix": "debug",
         "body": [
-            "#define DEBUG_MODE",
+            "// #define DEBUG_MODE",
             "#ifdef DEBUG_MODE",
             "#define dump(x) cout << #x << \" : \" << x << \" \"",
             "#define dumpL(x) cout << #x << \" : \" << x << '\\n'",
@@ -604,5 +604,54 @@
     "output_ans": {
         "prefix": "output_ans",
         "body": "cout << ${1:ans} << '\\n';"
+    },
+    "string": {
+        "prefix": "string",
+        "body": "string "
+    },
+    "dig": {
+        "prefix": "dig",
+        "body": [
+            "auto dig = [](int x)",
+            "{",
+            "    int res = 0;",
+            "    while (x > 0) {",
+            "        res++;x /= 10;",
+            "    }",
+            "    return res;",
+            "};"
+        ]
+    },
+    "BFS": {
+        "prefix": "BFS",
+        "body": [
+            "vl d(m, g.INF);",
+            "queue<int> q;",
+            "d[s] = 0;",
+            "q.emplace(cur);",
+            "while (!q.empty()) {",
+            "    auto cur = q.front();",
+            "    q.pop();",
+            "    for (auto [to, cost] : g.es[cur]) {",
+            "        if (d[to] > d[cur] + cost) {",
+            "            d[to] = d[cur] + cost;",
+            "            q.emplace(to);",
+            "        }",
+            "     }",
+            "}"
+        ]
+    },
+    "Tenti": {
+        "prefix": "tenti",
+        "body": [
+            "template<typename T>",
+            "vector<T> tenti(const vector<T>& v) {",
+            "    int h = v.size(), w = v[0].size();",
+            "    vector<T> res(w);",
+            "    rep(i, w) res[i].resize(h);",
+            "    rep(i, h) rep(j, w) res[j][i] = v[i][j];",
+            "    return res;",
+            "}"
+        ]
     }
 }
