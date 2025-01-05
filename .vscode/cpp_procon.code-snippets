@@ -653,5 +653,12 @@
             "    return res;",
             "}"
         ]
+    },
+    "unique": {
+        "prefix": "unique",
+        "body": [
+            "sort(all(${1:a}));",
+            "${1:a}.erase(unique(all(${1:a})), ${1:a}.end());"
+        ]
     }
 }
