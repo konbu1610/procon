@@ -543,8 +543,8 @@
     "isOutOfRange": {
         "prefix": "isOutOfRange",
         "body": [
-            "auto isOutOfRange = [](int ${1:h}, int ${2:w}, int ${3:H}, int ${4:W}) {",
-            "    return ${1:h} < 0 || ${1:h} >= ${3:H} || ${2:w} < 0 || ${2:w} >= ${4:W};",
+            "auto isOutOfRange = [](int h, int w, int H, int W) {",
+            "    return h < 0 || h >= H || w < 0 || w >= W;",
             "};"
         ]
     },
@@ -553,7 +553,7 @@
         "body": [
             "rep(i, 4) {",
             "    int n${1:x} = ${1:x} + dx[i], n${2:y} = ${2:y} + dy[i];",
-            "    if(isOutOfRange(n${2:y}, n${1:x}, ${3:H}, ${4:W})) continue;",
+            "    if(isOutOfRange(n${2:y}, n${1:x}, ${3:h}, ${4:w})) continue;",
             "    ${5}",
             "}"
         ]

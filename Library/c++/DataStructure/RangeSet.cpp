@@ -89,5 +89,12 @@ struct RangeSet {
             ++it;
         }
         return res;
-    };
+    }
+    P lower(const T& x) {
+        auto p = get(x);
+        if (p != NG) return p;
+        auto it = mp.upper_bound(x);
+        if (it == mp.end()) return  NG;
+        return *it;
+    }
 };
