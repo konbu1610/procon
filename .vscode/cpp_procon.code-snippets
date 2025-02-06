@@ -8,7 +8,9 @@
         "prefix": "template",
         "body": [
             "#include <bits/stdc++.h>",
+            "#include <atcoder/all>",
             "using namespace std;",
+            "using namespace atcoder;",
             "#define rep(i,n) REP(i,0,n)",
             "#define REP(i,s,e) for(int i=(s); i<(int)(e); i++)",
             "#define repr(i, n) REPR(i, n, 0)",
@@ -28,6 +30,8 @@
             "void yes_no(bool f, string yes = \"Yes\", string no = \"No\") { cout << (f ? yes : no) << \"\\n\"; }",
             "",
             "int main(){",
+            "    cin.tie(0);",
+            "    ios::sync_with_stdio(false);",
             "    $1",
             "    return 0;",
             "}"
@@ -38,7 +42,9 @@
         "prefix": "template2",
         "body": [
             "#include <bits/stdc++.h>",
+            "#include <atcoder/all>",
             "using namespace std;",
+            "using namespace atcoder;",
             "#define rep(i,n) REP(i,0,n)",
             "#define REP(i,s,e) for(int i=(s); i<(int)(e); i++)",
             "#define repr(i, n) REPR(i, n, 0)",
@@ -660,5 +666,19 @@
             "sort(all(${1:a}));",
             "${1:a}.erase(unique(all(${1:a})), ${1:a}.end());"
         ]
+    },
+    "split_vec": {
+        "prefix": "split_vec",
+        "body": [
+            "template<typename T>",
+            "vector<vector<T>> split_vec(const vector<T>& v, const T& c) {vector<vector<T>> res(1);",
+            "    for (auto&& t : v) {",
+            "        if (t == c) {",
+            "            if (!res.back().empty()) res.emplace_back();",
+            "        }",
+            "        else res.back().emplace_back(t);",
+            "    }",
+            "    return res;",
+            "};",
+        }
     }
-}
