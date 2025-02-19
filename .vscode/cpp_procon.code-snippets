@@ -607,6 +607,20 @@
             "}"
         ]
     },
+    "run_length_t": {
+        "prefix": "run_length_t",
+        "body": [
+            "template<typename T>",
+            "vector<pair<T, int>> run_length(const vector<T>& v) {",
+            "    vector<pair<T, int>> res;",
+            "    for (auto&& i : v) {",
+            "        if (res.empty() || i != res.back().first) res.emplace_back(i, 1);",
+            "        else res.back().second++;",
+            "    }",
+            "    return res;",
+            "}"
+        ]
+    },
     "output_ans": {
         "prefix": "output_ans",
         "body": "cout << ${1:ans} << '\\n';"
