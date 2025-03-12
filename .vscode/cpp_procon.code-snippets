@@ -32,7 +32,7 @@
             "int main(){",
             "    cin.tie(0);",
             "    ios::sync_with_stdio(false);",
-            "    $1",
+            "    $0",
             "    return 0;",
             "}"
         ],
@@ -72,7 +72,7 @@
             "    // int t;",
             "    // cin >> t;",
             "    // rep(i, t) calc();",
-            "    $1",
+            "    $0",
             "    return 0;",
             "}"
         ]
@@ -693,6 +693,18 @@
             "        else res.back().emplace_back(t);",
             "    }",
             "    return res;",
-            "};",
-        }
+            "};"
+        ]
+    },
+    "is_palindrome": {
+        "prefix": "is_palindrome",
+        "body": [
+            "auto is_palindrome = [](const string& s)",
+            "{",
+            "    int n = s.size();",
+            "    rep(i, n / 2) if (s[i] != s[n - 1 - i]) return false;",
+            "    return true;",
+            "};"
+        ]
     }
+}
