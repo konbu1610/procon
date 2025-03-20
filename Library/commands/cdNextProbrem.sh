@@ -3,5 +3,5 @@
 nxt=$(python3 `dirname ${0}`/nextProbDir.py `pwd`)
 echo $nxt
 cd "$nxt"
-code "main.cpp"
+code -g "main.cpp:30:5"
 # echo `pwd`
