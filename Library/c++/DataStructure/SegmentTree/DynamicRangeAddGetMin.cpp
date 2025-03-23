@@ -69,6 +69,8 @@ struct Node {
         if (r_node != nullptr) r_node->printNode();
     }
     // 全体が単調である必要あり！！ 条件を満たすギリギリのindexを返す [0,1)が条件を満たさない場合はnumeric_limits<ull>::max()を返す
+    // ooooooxxxxxx
+    // -----Lここのidxを返す！！
     ull max_right(const function<bool(T)>& f) {
         // printNode();
         auto v = getVal();
