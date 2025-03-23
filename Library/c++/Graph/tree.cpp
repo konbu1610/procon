@@ -16,7 +16,8 @@ struct Tree {
     vector<vector<int>> parent;
     vector<int> depth;
     vector<T> dist;
-    Tree(int V, int MAX_LOG = 20) : V(V), es(V), parent(MAX_LOG, vector<int>(V)), depth(V), dist(V), root(0) {}
+    vector<int> size;
+    Tree(int V, int MAX_LOG = 20) : V(V), es(V), parent(MAX_LOG, vector<int>(V)), depth(V), dist(V), root(0), size(V) {}
     void add_edge(int a, int b, T c) {
         es[a].emplace_back(b, c);
         es[b].emplace_back(a, c);
@@ -32,10 +33,12 @@ struct Tree {
         for (auto [to, cost] : es[cur]) if (to != par) {
             dist[to] = dist[cur] + cost;
             dfs_dist(to, cur);
+            size[cur] += size[to];
         }
     }
     void set_root(int _root) {
         root = _root;
+        size = vector<int>(V, 1);
         dfs_depth(root, -1, 0);
         for (int k = 0; k + 1 < parent.size(); ++k) {
             for (int v = 0; v < V; ++v) {
