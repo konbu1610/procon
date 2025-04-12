@@ -57,7 +57,8 @@
         "utility": "cpp",
         "typeindex": "cpp",
         "chrono": "cpp",
-        "iomanip": "cpp"
+        "iomanip": "cpp",
+        "*.tcc": "cpp"
     },
     "editor.formatOnSave": true,
     // "editor.snippetSuggestions": "top"

@@ -14,18 +14,77 @@
         //     "MIMode": "lldb",
         //     "preLaunchTask": "C/C++: g++-14 アクティブなファイルのビルド"
         // },
+        // {
+        //     "name": "C/C++: for procon",
+        //     "type": "cppdbg",
+        //     "request": "launch",
+        //     "program": "${fileDirname}/${fileBasenameNoExtension}",
+        //     "args": [],
+        //     "stopAtEntry": false,
+        //     "cwd": "${fileDirname}",
+        //     "environment": [],
+        //     "externalConsole": false,
+        //     "MIMode": "lldb",
+        //     "preLaunchTask": "C/C++: for procon"
+        // },
+        // {
+        //     "name": "(gdb) Bash on Windows Launch",
+        //     "type": "cppdbg",
+        //     "request": "launch",
+        //     "program": "${fileDirname}/a.out",
+        //     "args": [
+        //         "<",
+        //         "${fileDirname}/in"
+        //     ],
+        //     "stopAtEntry": false,
+        //     "cwd": "${fileDirname}",
+        //     "environment": [],
+        //     "externalConsole": false,
+        //     "pipeTransport": {
+        //         "debuggerPath": "/usr/local/bin/gdb",
+        //         "pipeProgram": "/bin/bash",
+        //         "pipeArgs": [
+        //             "-c"
+        //         ],
+        //         "pipeCwd": "/"
+        //     },
+        //     "setupCommands": [
+        //         {
+        //             "description": "Enable pretty-printing for gdb",
+        //             "text": "-enable-pretty-printing",
+        //             "ignoreFailures": true
+        //         }
+        //     ],
+        // },
         {
-            "name": "C/C++: for procon",
+            "name": "(gdb) Launch",
             "type": "cppdbg",
+            "preLaunchTask": "C/C++: for procon",
             "request": "launch",
-            "program": "${fileDirname}/${fileBasenameNoExtension}",
-            "args": [],
+            "program": "${fileDirname}/a.out",
+            "args": [
+                "<",
+                "${fileDirname}/in"
+            ],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
             "environment": [],
             "externalConsole": false,
-            "MIMode": "lldb",
-            "preLaunchTask": "C/C++: for procon"
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/bin/gdb",
+            "miDebuggerArgs": "-q -ex quit; wait() { fg >/dev/null; }; /usr/local/bin/gdb -q --interpreter=mi",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
         }
     ]
 }

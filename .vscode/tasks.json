@@ -8,8 +8,8 @@
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}",
+                // "-o",
+                // "${fileDirname}/${fileBasenameNoExtension}",
                 "-I",
                 "~/Documents/ac-library"
             ],
@@ -34,8 +34,10 @@
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                // "-o",
+                // "${fileDirname}/${fileBasenameNoExtension}",
+                "-I",
+                "~/Documents/ac-library"
             ],
             "options": {
                 "cwd": "${fileDirname}"
