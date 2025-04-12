@@ -64,6 +64,21 @@ struct Node {
             fix();
         }
     }
+    // 全体が単調である必要あり！！ 条件を満たすギリギリのindexを返す [0,1)が条件を満たさない場合はnumeric_limits<ull>::max()を返す
+    // ooooooxxxxxx
+    // -----Lここのidxを返す！！
+    ull max_right(const function<bool(T)>& f, T sum = 0) {
+        auto v = getVal();
+        if (f(v + sum)) return r - 1;
+        if (r - l == 1) return l - 1;
+
+        push();
+        T l_val = l_node->getVal(), r_val = r_node->getVal();
+        if (!f(l_val + sum)) return l_node->max_right(f, sum);
+        sum += l_val;
+        if (!f(r_val + sum)) return r_node->max_right(f, sum);
+        return l - 1;
+    }
 };
 
 template <typename T>

@@ -5,6 +5,7 @@
     ABC385 D
     ABC380 E
     ABC364 F
+    ABC311 B
     ABC325 D
     yukicoder no.674
 
@@ -96,5 +97,10 @@ struct RangeSet {
         auto it = mp.upper_bound(x);
         if (it == mp.end()) return  NG;
         return *it;
+    }
+    vector<P> get_all() const {
+        vector<P> res;
+        for (auto&& p : mp) res.emplace_back(p);
+        return res;
     }
 };
