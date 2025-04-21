@@ -61,5 +61,6 @@
         "*.tcc": "cpp"
     },
     "editor.formatOnSave": true,
+    "C_Cpp.errorSquiggles": "disabled",
     // "editor.snippetSuggestions": "top"
 }
