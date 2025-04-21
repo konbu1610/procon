@@ -5,6 +5,7 @@
     // same ids are connected.
     // Example:
     "Print to console": {
+        "scope": "cpp",
         "prefix": "template",
         "body": [
             "#include <bits/stdc++.h>",
@@ -40,6 +41,7 @@
     },
     "template2": {
         "prefix": "template2",
+        "scope": "cpp",
         "body": [
             "#include <bits/stdc++.h>",
             "#include <atcoder/all>",
@@ -79,6 +81,7 @@
     },
     "sieve": {
         "prefix": "sieve",
+        "scope": "cpp",
         "body": [
             "struct Sieve {",
             "    vector<int> primes;",
@@ -106,6 +109,7 @@
     },
     "priority_queue greater": {
         "prefix": "pqg",
+        "scope": "cpp",
         "body": [
             "priority_queue<${1:int}, vector<${1:int}>, greater<${1:int}> > ${2:q};"
         ],
@@ -113,6 +117,7 @@
     },
     "priority_queue": {
         "prefix": "pq",
+        "scope": "cpp",
         "body": [
             "priority_queue<${1:int}> ${2:q};"
         ],
@@ -120,6 +125,7 @@
     },
     "endLine": {
         "prefix": "endl",
+        "scope": "cpp",
         "body": [
             "'\\n'"
         ],
@@ -127,6 +133,7 @@
     },
     "endLine_": {
         "prefix": "el",
+        "scope": "cpp",
         "body": [
             "'\\n'"
         ],
@@ -134,6 +141,7 @@
     },
     "DEBUG_MODE": {
         "prefix": "debug",
+        "scope": "cpp",
         "body": [
             "// #define DEBUG_MODE",
             "#ifdef DEBUG_MODE",
@@ -167,6 +175,7 @@
     },
     "UnionFind": {
         "prefix": "uf",
+        "scope": "cpp",
         "body": [
             "struct UF{ //O(loga(n))",
             "    int n;",
@@ -204,6 +213,7 @@
     },
     "UnionFindValue": {
         "prefix": "ufv",
+        "scope": "cpp",
         "body": [
             "struct UF{ //O(loga(n))",
             "    int n;",
@@ -242,6 +252,7 @@
     },
     "accumulate": {
         "prefix": "accmulate",
+        "scope": "cpp",
         "body": [
             "accumulate(all(${1:v}), 0LL)"
         ],
@@ -249,20 +260,24 @@
     },
     "rep": {
         "prefix": "rep",
+        "scope": "cpp",
         "body": "rep(${1:i}, ${2:n}) ",
         "description": "rep"
     },
     "REP": {
         "prefix": "REP",
+        "scope": "cpp",
         "body": "REP(${1:i}, ${2:1}, ${3:n}) ",
         "description": "REP"
     },
     "hatena": {
         "prefix": "hatena",
+        "scope": "cpp",
         "body": "(${1:f} ? ${2:\"Yes\"} : ${3:\"No\"})"
     },
     "output_int128_t": {
         "prefix": "int128_t_output",
+        "scope": "cpp",
         "body": [
             "// https://kenkoooo.hatenablog.com/entry/2016/11/30/163533",
             "std::ostream &operator<<(std::ostream &dest, __int128_t value) {",
@@ -298,6 +313,7 @@
     },
     "fast_io": {
         "prefix": "fast_io",
+        "scope": "cpp",
         "body": [
             "cin.tie(0);",
             "ios::sync_with_stdio(false);"
@@ -305,6 +321,7 @@
     },
     "mod_pow": {
         "prefix": "mod_pow",
+        "scope": "cpp",
         "body": [
             "ll mod_pow(ll x, ll n) {",
             "    ll ret = 1;",
@@ -319,6 +336,7 @@
     },
     "ModInt": {
         "prefix": "ModInt",
+        "scope": "cpp",
         "body": [
             "template <typename T, typename U> T pow_fast(T x, U n) {",
             "    T ret = (T)1;",
@@ -377,6 +395,7 @@
     },
     "Comb": {
         "prefix": "Comb",
+        "scope": "cpp",
         "body": [
             "template <class mint> struct Comb {",
             "    vector<mint> fact;",
@@ -400,6 +419,7 @@
     },
     "add_banpei": {
         "prefix": "add_banpei",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "vector<vector<T>> add_banpei(const vector<vector<T>>& arr, const T& banpei) {",
@@ -431,6 +451,7 @@
     },
     "factrize": {
         "prefix": "factrize",
+        "scope": "cpp",
         "body": [
             "using Facts = map<ll, int>; ",
             "void factrize(ll n, Facts& mp) {",
@@ -450,6 +471,7 @@
     },
     "zaatu": {
         "prefix": "zaatu",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "tuple<map<T, int>, vector<T>> zaatu(const vector<vector<T>>& v) {",
@@ -466,6 +488,7 @@
     },
     "SegTree": {
         "prefix": "SegTree",
+        "scope": "cpp",
         "body": [
             "using ull = unsigned long long;",
             "",
@@ -545,14 +568,17 @@
     },
     "output_array": {
         "prefix": "output_array",
+        "scope": "cpp",
         "body": "rep(i, ${1:a}.size()) cout << ${1:a}[i] << (i+1 == (int)${1:a}.size() ? '${2:\\n}' : '${3: }');"
     },
     "YesNo": {
         "prefix": "yes_no",
+        "scope": "cpp",
         "body": "void yes_no(bool f, string yes = \"Yes\", string no = \"No\"){cout <<(f?yes:no) << \"\\n\";}"
     },
     "SortIdx": {
         "prefix": "sort_idx",
+        "scope": "cpp",
         "body": [
             "vi ${1:idx}(${2:n});rep(i, ${2:n}) ${1:idx}[i] = i;",
             "sort(all(${1:idx}), [&](int ${1:idx}_i, int ${1:idx}_j)",
@@ -563,10 +589,12 @@
     },
     "output_double": {
         "prefix": "output_double",
+        "scope": "cpp",
         "body": "cout << fixed << setprecision(15);"
     },
     "split_string": {
         "prefix": "split_string",
+        "scope": "cpp",
         "body": [
             "vector<string> split_string(const string& s, char c = ' ') {",
             "    vector<string> res;",
@@ -581,6 +609,7 @@
     },
     "dx_dy": {
         "prefix": "dx_dy",
+        "scope": "cpp",
         "body": [
             "int dx[] = {0, -1, 0, 1};",
             "int dy[] = {-1, 0, 1, 0};"
@@ -588,6 +617,7 @@
     },
     "isOutOfRange": {
         "prefix": "isOutOfRange",
+        "scope": "cpp",
         "body": [
             "auto isOutOfRange = [](int h, int w, int H, int W) {",
             "    return h < 0 || h >= H || w < 0 || w >= W;",
@@ -596,6 +626,7 @@
     },
     "next_xy": {
         "prefix": "next_xy",
+        "scope": "cpp",
         "body": [
             "rep(i, 4) {",
             "    int n${1:x} = ${1:x} + dx[i], n${2:y} = ${2:y} + dy[i];",
@@ -606,10 +637,12 @@
     },
     "sort_custom": {
         "prefix": "sort_custom",
+        "scope": "cpp",
         "body": "sort(all(${1:v}), [&](auto a, auto b) {return ${2:a < b};});"
     },
     "sum2d": {
         "prefix": "sum2d",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "T getSum2D(const vector<vector<T>>& sum, int y1, int y2, int x1, int x2) {",
@@ -635,6 +668,7 @@
     },
     "run_length": {
         "prefix": "run_length",
+        "scope": "cpp",
         "body": [
             "//復元はfor(auto&& p: res) s+=string(p.second, p.first);",
             "vector<pair<char, int>> run_length(const string& s) {",
@@ -649,6 +683,7 @@
     },
     "run_length_t": {
         "prefix": "run_length_t",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "vector<pair<T, int>> run_length(const vector<T>& v) {",
@@ -663,14 +698,17 @@
     },
     "output_ans": {
         "prefix": "output_ans",
+        "scope": "cpp",
         "body": "cout << ${1:ans} << '\\n';"
     },
     "string": {
         "prefix": "string",
+        "scope": "cpp",
         "body": "string "
     },
     "dig": {
         "prefix": "dig",
+        "scope": "cpp",
         "body": [
             "auto dig = [](int x)",
             "{",
@@ -684,6 +722,7 @@
     },
     "BFS": {
         "prefix": "BFS",
+        "scope": "cpp",
         "body": [
             "vl d(m, g.INF);",
             "queue<int> q;",
@@ -703,6 +742,7 @@
     },
     "Tenti": {
         "prefix": "tenti",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "vector<T> tenti(const vector<T>& v) {",
@@ -716,6 +756,7 @@
     },
     "unique": {
         "prefix": "unique",
+        "scope": "cpp",
         "body": [
             "sort(all(${1:a}));",
             "${1:a}.erase(unique(all(${1:a})), ${1:a}.end());"
@@ -723,6 +764,7 @@
     },
     "split_vec": {
         "prefix": "split_vec",
+        "scope": "cpp",
         "body": [
             "template<typename T>",
             "vector<vector<T>> split_vec(const vector<T>& v, const T& c) {vector<vector<T>> res(1);",
@@ -738,6 +780,7 @@
     },
     "is_palindrome": {
         "prefix": "is_palindrome",
+        "scope": "cpp",
         "body": [
             "auto is_palindrome = [](const string& s)",
             "{",
@@ -749,6 +792,7 @@
     },
     "Z-algorithm": {
         "prefix": "zalgorithm",
+        "scope": "cpp",
         "body": [
             "// https://snuke.hatenablog.com/entry/2014/12/03/214243",
             "vector<int> zalgo(const string& S) {",
@@ -769,6 +813,7 @@
     },
     "shakutori": {
         "prefix": "shakutori",
+        "scope": "cpp",
         "body": [
             "ll ans = 0;",
             "vl sum(n + 1);",
