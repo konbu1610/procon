@@ -21,4 +21,15 @@ vector<vector<T>> rotateVV(const vector<vector<T>>& v) {
     };
     dfs(0, h, 0, w);
     return res;
-};
+}
+
+template <typename T>
+vector<vector<T>> shiftVV(const vector<vector<T>>& v, int dy, int dx) {
+    int h = v.size(), w = v[0].size();
+    vector<vector<T>> res(h, vector<T>(w));
+    rep(y, h) rep(x, w) {
+        int ny = (y + dy + h) % h, nx = (x + dx + w) % w;
+        res[ny][nx] = v[y][x];
+    }
+    return res;
+}

@@ -6,10 +6,7 @@
 
 using ull = unsigned long long;
 
-
-constexpr ll initVal = 0LL;     //TODO: fix type and value
-constexpr ll initLazy = 0LL;    //TODO: fix type and value
-template <typename T>
+template <typename T, T initVal = 0LL, T initLazy = 0LL>
 struct Node {
     T val;
     T lazy;

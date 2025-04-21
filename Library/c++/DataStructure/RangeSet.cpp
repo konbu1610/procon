@@ -7,6 +7,7 @@
     ABC364 F
     ABC311 B
     ABC325 D
+    ABC256 D
     yukicoder no.674
 
     [l, m)と[m, r)をマージしたくない時はintersectのx<=rをx < r にする!!
@@ -45,8 +46,7 @@ struct RangeSet {
         }
         return NG;
     }
-    void add(const P& p) {
-        T l = p.first, r = p.second;
+    void add(T l, T r) {
         auto it = mp.upper_bound(l);
         if (it != mp.begin()) --it;
         while (it != mp.end() && it->first <= r) {
@@ -59,8 +59,13 @@ struct RangeSet {
         }
         mp[l] = r;
     }
+    void add(const P& p) {
+        T l = p.first, r = p.second;
+        add(l, r);
+
+    }
     void add(const T& x) {
-        add(P{ x, x + 1 });
+        add(x, x + 1);
     }
     void erase(const P& p) {
         T l = p.first, r = p.second;

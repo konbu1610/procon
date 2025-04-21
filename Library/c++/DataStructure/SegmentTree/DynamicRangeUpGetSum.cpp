@@ -6,10 +6,7 @@
 
 using ull = unsigned long long;
 
-constexpr ll initVal = 0LL;     //TODO: fix type and value
-constexpr ll initLazy = 1LL << 60;    //TODO: fix type and value
-constexpr ll RangeOutVal = 0LL; // TODO: fix type and value
-template <typename T>
+template <typename T, T initVal = 0LL, T initLazy = 1LL << 60, T RangeOutVal = 0LL>
 struct Node {
     T val;
     T lazy;
