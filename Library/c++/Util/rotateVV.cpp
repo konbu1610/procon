@@ -33,3 +33,13 @@ vector<vector<T>> shiftVV(const vector<vector<T>>& v, int dy, int dx) {
     }
     return res;
 }
+
+template<typename T>
+vector<T> rotateVec2D(const vector<T>& v) {
+    int h = v.size(), w = v[0].size();
+    vector<T> res(w, T(h, 0));
+    rep(i, h) rep(j, w) {
+        res[j][h - i - 1] = v[i][j];
+    }
+    return res;
+}

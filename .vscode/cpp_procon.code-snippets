@@ -80,7 +80,7 @@
             "struct Sieve {",
             "    vector<int> primes;",
             "    vector<int> _isPrime;",
-            "    vector<int> prime_factor_num;",
+            "    vector<int> prime_factor_num; // soinsuu no kosuu",
             "    Sieve(int n) : _isPrime(n+1, 1), prime_factor_num(n + 1, 0) {",
             "        buildPrimes();",
             "    }",
@@ -723,7 +723,8 @@
             "    }",
             "    return A;",
             "}"
-        ]
+        ],
+        "description": "Z-algorithm: S と S[i:|S|-1] の最長共通接頭辞の長さ O(|S|)"
     },
     "shakutori": {
         "prefix": "shakutori",
@@ -858,6 +859,11 @@
         ],
         "description": "DynamicLazySegtree"
     },
+    "DLSegtree_declaration": {
+        "scope": "cpp",
+        "prefix": "segtree_dec",
+        "body": "DynamicLazySegtree<S, op, e, F, mapping, composition, id, ini> "
+    },
     "DLSegtree_RaddRmin": {
         "scope": "cpp",
         "prefix": "seg_raddrmin",
@@ -893,6 +899,24 @@
             "S ini() { return 0; }",
         ],
         "description": "区間加算・最大値取得"
+    },
+    "DLSegtree_RuppRmin": {
+        "scope": "cpp",
+        "prefix": "seg_rupprmin",
+        "body": [
+            "using S = long long;",
+            "using F = long long;",
+            "",
+            "const S INF = 8e18;",
+            "const F ID = 8e18;",
+            "",
+            "S op(Seg, S a, Seg, S b) { return std::min(a, b); }",
+            "S e() { return INF; }",
+            "S mapping(F f, Seg, S x) { return (f == ID ? x : f); }",
+            "F composition(F f, F g) { return (f == ID ? g : f); }",
+            "F id() { return ID;}"
+        ],
+        "description": "区間更新・最小値取得"
     },
     "DLSegtree_RuppRmax": {
         "scope": "cpp",
