@@ -6,6 +6,8 @@ def generate_random_input():
     """
     制約に基づいてランダムな入力を生成します。
     この関数は、テスト対象のプログラムの入力仕様に合わせて変更してください。
+
+    例: 1行目に整数 N (1 <= N <= 10)、2行目以降に N 個の整数 (-100 <= val <= 100)
     """
     T = 1
     N = random.randint(1, 20)
@@ -59,12 +61,22 @@ def main():
     program1_path = "./a.out" # TODO: 1つ目のプログラムのパスに書き換えてください
     program2_path = "./b.out" # TODO: 2つ目のプログラムのパスに書き換えてください
     num_tests = 100  # テストケースの数
+    failed_log_file = "failed_tests.txt" # 失敗したテストケースを記録するファイル名
+    show_details_on_stdout = False # Trueにすると、各テストケースの入力と出力を標準出力に表示
     # --- 設定項目ここまで ---
 
+    cnt_failed = 0 # 失敗したテストケースのカウンターをループの外で初期化
+
+    # 既存のログファイルをクリア（毎回新しいログを残す場合）
+    # 追記し続けたい場合はこの行を削除
+    with open(failed_log_file, "w", encoding="utf-8") as f:
+        f.write("") # ファイルを空にする
+
     for i in range(num_tests):
-        # print(f"--- テストケース {i + 1}/{num_tests} ---")
+        print(f"--- テストケース {i + 1}/{num_tests} ---")
         random_input = generate_random_input()
-        # print(f"入力:\n{random_input.strip()}")
+        if show_details_on_stdout:
+            print(f"入力:\n{random_input.strip()}")
 
         output1, error1 = run_program(program1_path, random_input)
         output2, error2 = run_program(program2_path, random_input)
@@ -74,25 +86,32 @@ def main():
         if error2:
             print(f"プログラム2でエラーが発生しました:\n{error2}")
 
-        cnt_failed = 0
-
         if output1 is not None and output2 is not None:
             # 出力の前後の空白や改行をトリムして比較する例
             processed_output1 = output1.strip()
             processed_output2 = output2.strip()
-            # print(f"プログラム1の出力:\n{processed_output1}")
-            # print(f"プログラム2の出力:\n{processed_output2}")
-            # if processed_output1 == processed_output2:
-                # print("結果: PASSED ✅")
-            if processed_output1 != processed_output2:
-                print(f"--- テストケース {i + 1}/{num_tests} ---")
-                print(f"入力:\n{random_input.strip()}")
+            if show_details_on_stdout:
                 print(f"プログラム1の出力:\n{processed_output1}")
                 print(f"プログラム2の出力:\n{processed_output2}")
+
+            if processed_output1 == processed_output2:
+                print("結果: PASSED ✅")
+            else:
                 print("結果: FAILED ❌")
                 cnt_failed += 1
-                print("-" * 30 + "\n")
-    print("FAiLED COUNT: "+str(cnt_failed))
+                # 失敗したケースをファイルに記録
+                with open(failed_log_file, "a", encoding="utf-8") as f:
+                    f.write(f"--- テストケース {i + 1}/{num_tests} ---\n")
+                    f.write(f"入力:\n{random_input.strip()}\n")
+                    f.write(f"プログラム1の出力:\n{processed_output1}\n")
+                    f.write(f"プログラム2の出力:\n{processed_output2}\n")
+                    f.write("結果: FAILED ❌\n")
+                    f.write("-" * 30 + "\n\n")
+        print("-" * 30 + "\n")
+
+    print(f"テスト完了: {num_tests} ケース中 {cnt_failed} ケースが失敗しました。")
+    if cnt_failed > 0:
+        print(f"失敗したケースの詳細は {failed_log_file} を確認してください。")
 
 if __name__ == "__main__":
     main()
