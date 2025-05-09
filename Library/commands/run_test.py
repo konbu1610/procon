@@ -1,6 +1,7 @@
 import random
 import subprocess
 import sys
+import concurrent.futures
 
 def generate_random_input():
     """
@@ -51,6 +52,32 @@ def run_program(executable_path, input_text):
     except Exception as e:
         return None, f"プログラム実行中に予期せぬエラーが発生しました: {e}"
 
+def run_single_test_case(test_case_index, num_total_tests, program1_path, program2_path):
+    """1つのテストケースを実行し、結果を返す"""
+    print(f"--- テストケース {test_case_index + 1}/{num_total_tests} 処理中 ---")
+    random_input = generate_random_input()
+
+    output1, error1 = run_program(program1_path, random_input)
+    output2, error2 = run_program(program2_path, random_input)
+
+    processed_output1 = output1.strip() if output1 is not None else None
+    processed_output2 = output2.strip() if output2 is not None else None
+
+    result_status = "ERROR"
+    if processed_output1 is not None and processed_output2 is not None:
+        if processed_output1 == processed_output2:
+            result_status = "PASSED"
+        else:
+            result_status = "FAILED"
+
+    return {
+        "index": test_case_index,
+        "input": random_input,
+        "output1": processed_output1, "error1": error1,
+        "output2": processed_output2, "error2": error2,
+        "status": result_status
+    }
+
 def main():
     # --- 設定項目 ---
     # 比較したい2つのプログラムの実行ファイルへの絶対パスを指定してください。
@@ -60,54 +87,70 @@ def main():
     # program1_path = "/full/path/to/your/script1.py" # この場合、run_program内で [sys.executable, executable_path] のように実行
     program1_path = "./a.out" # TODO: 1つ目のプログラムのパスに書き換えてください
     program2_path = "./b.out" # TODO: 2つ目のプログラムのパスに書き換えてください
-    num_tests = 100  # テストケースの数
+    num_tests = 1000 # テストケースの数
     failed_log_file = "failed_tests.txt" # 失敗したテストケースを記録するファイル名
     show_details_on_stdout = False # Trueにすると、各テストケースの入力と出力を標準出力に表示
+    max_workers = None # 並列実行するワーカースレッドの最大数 (NoneでCPUコア数に依存)
     # --- 設定項目ここまで ---
 
-    cnt_failed = 0 # 失敗したテストケースのカウンターをループの外で初期化
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = [executor.submit(run_single_test_case, i, num_tests, program1_path, program2_path) for i in range(num_tests)]
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                results.append(future.result())
+            except Exception as e:
+                # 個別のテストケース実行中の予期せぬエラー（run_single_test_case内でキャッチされなかったもの）
+                # 通常はrun_single_test_case内で処理されるはず
+                print(f"テストケース実行中に予期せぬエラー: {e}")
+                results.append({ # エラーがあったことを示すダミーの結果
+                    "index": -1, # 不正なインデックスとしてマーク
+                    "status": "CRITICAL_ERROR",
+                    "error_message": str(e)
+                })
+
+    # 結果をテストケース番号順にソート
+    results.sort(key=lambda r: r["index"])
 
     # 既存のログファイルをクリア（毎回新しいログを残す場合）
-    # 追記し続けたい場合はこの行を削除
     with open(failed_log_file, "w", encoding="utf-8") as f:
         f.write("") # ファイルを空にする
 
-    for i in range(num_tests):
-        print(f"--- テストケース {i + 1}/{num_tests} ---")
-        random_input = generate_random_input()
-        if show_details_on_stdout:
-            print(f"入力:\n{random_input.strip()}")
+    cnt_failed = 0
+    for res in results:
+        if res["index"] == -1: # クリティカルエラーの処理
+            print(f"--- テストケース (不明) でクリティカルエラー ---")
+            print(f"エラーメッセージ: {res.get('error_message', 'N/A')}")
+            print("-" * 30 + "\n")
+            cnt_failed +=1 # クリティカルエラーも失敗としてカウント
+            continue
 
-        output1, error1 = run_program(program1_path, random_input)
-        output2, error2 = run_program(program2_path, random_input)
-
-        if error1:
-            print(f"プログラム1でエラーが発生しました:\n{error1}")
-        if error2:
-            print(f"プログラム2でエラーが発生しました:\n{error2}")
-
-        if output1 is not None and output2 is not None:
-            # 出力の前後の空白や改行をトリムして比較する例
-            processed_output1 = output1.strip()
-            processed_output2 = output2.strip()
-            if show_details_on_stdout:
-                print(f"プログラム1の出力:\n{processed_output1}")
-                print(f"プログラム2の出力:\n{processed_output2}")
-
-            if processed_output1 == processed_output2:
-                print("結果: PASSED ✅")
+        if show_details_on_stdout or res["status"] == "FAILED" or res["status"] == "ERROR":
+            print(f"--- テストケース {res['index'] + 1}/{num_tests} ---")
+            print(f"入力:\n{res['input'].strip()}")
+            if res["error1"]:
+                print(f"プログラム1でエラーが発生しました:\n{res['error1']}")
             else:
-                print("結果: FAILED ❌")
-                cnt_failed += 1
-                # 失敗したケースをファイルに記録
-                with open(failed_log_file, "a", encoding="utf-8") as f:
-                    f.write(f"--- テストケース {i + 1}/{num_tests} ---\n")
-                    f.write(f"入力:\n{random_input.strip()}\n")
-                    f.write(f"プログラム1の出力:\n{processed_output1}\n")
-                    f.write(f"プログラム2の出力:\n{processed_output2}\n")
-                    f.write("結果: FAILED ❌\n")
-                    f.write("-" * 30 + "\n\n")
-        print("-" * 30 + "\n")
+                print(f"プログラム1の出力:\n{res['output1']}")
+
+            if res["error2"]:
+                print(f"プログラム2でエラーが発生しました:\n{res['error2']}")
+            else:
+                print(f"プログラム2の出力:\n{res['output2']}")
+            print(f"結果: {res['status']} {'✅' if res['status'] == 'PASSED' else '❌'}")
+
+        if res["status"] == "FAILED" or res["status"] == "ERROR":
+            cnt_failed += 1
+            # 失敗したケースをファイルに記録
+            with open(failed_log_file, "a", encoding="utf-8") as f:
+                f.write(f"--- テストケース {res['index'] + 1}/{num_tests} ---\n")
+                f.write(f"入力:\n{res['input'].strip()}\n")
+                f.write(f"プログラム1の出力:\n{res['output1']}\nエラー1: {res['error1']}\n")
+                f.write(f"プログラム2の出力:\n{res['output2']}\nエラー2: {res['error2']}\n")
+                f.write(f"結果: {res['status']} ❌\n")
+                f.write("-" * 30 + "\n\n")
+        if show_details_on_stdout or res["status"] == "FAILED" or res["status"] == "ERROR":
+            print("-" * 30 + "\n")
 
     print(f"テスト完了: {num_tests} ケース中 {cnt_failed} ケースが失敗しました。")
     if cnt_failed > 0:
