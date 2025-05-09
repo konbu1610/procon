@@ -1,46 +1,98 @@
-import os
+import random
 import subprocess
 import sys
-import random
-from multiprocessing import Pool
 
-exe0 = "./a.out"
-exe1 = "./b.out"
-run_num = 10000
+def generate_random_input():
+    """
+    制約に基づいてランダムな入力を生成します。
+    この関数は、テスト対象のプログラムの入力仕様に合わせて変更してください。
+    """
+    T = 1
+    N = random.randint(1, 20)
+    A = []
+    B = []
+    for _ in range(N):
+        A.append(str(random.randint(1, N)))
+        B.append(str(random.randint(1, N)))
+    # 標準入力として渡すために、改行で連結し、末尾にも改行を追加します。
+    res = str(T) + "\n"
+    res += str(N) + "\n"
+    res += " ".join(A) + "\n"
+    res += " ".join(B) + "\n"
+    return res
 
-class Input:
-    s = int()
-    t = int()
-    x = int()
+def run_program(executable_path, input_text):
+    """
+    指定されたプログラムを実行し、標準出力を返します。
+    エラーが発生した場合は、None とエラーメッセージを返します。
+    """
+    try:
+        # プログラムの実行ファイルがカレントディレクトリにない場合や、
+        # 実行権限がない場合は、フルパスで指定するか、
+        # sys.executable のようなものでPythonスクリプトを指定することも検討してください。
+        # 例: process = subprocess.run([sys.executable, executable_path], ...)
+        process = subprocess.run(
+            [executable_path],
+            input=input_text,
+            capture_output=True,
+            text=True,        # 出力をテキストとして扱う
+            check=False,      # returncodeが0でなくても例外を発生させない
+            timeout=5         # タイムアウト設定（秒）
+        )
+        if process.returncode != 0:
+            return None, f"プログラムがエラー終了しました (終了コード: {process.returncode})\n標準エラー出力:\n{process.stderr}"
+        return process.stdout, None
+    except subprocess.TimeoutExpired:
+        return None, "プログラムがタイムアウトしました。"
+    except FileNotFoundError:
+        return None, f"実行ファイルが見つかりません: {executable_path}"
+    except Exception as e:
+        return None, f"プログラム実行中に予期せぬエラーが発生しました: {e}"
 
-    def __init__(self, i):
-        self.s = random.randint(0, 23)
-        self.t = random.randint(0, 23)
-        self.x = random.randint(0, 23)
-        while self.s == self.t:
-            self.t = random.randint(0, 23)
-    
-    def to_str(self):
-        return str(self.s) + " " + str(self.t) + " " +str(self.x)
+def main():
+    # --- 設定項目 ---
+    # 比較したい2つのプログラムの実行ファイルへの絶対パスを指定してください。
+    # 例: program1_path = "/full/path/to/your/program1_executable"
+    # 例: program2_path = "/full/path/to/your/program2_executable"
+    # もしPythonスクリプトを実行したい場合は、以下のように指定します。
+    # program1_path = "/full/path/to/your/script1.py" # この場合、run_program内で [sys.executable, executable_path] のように実行
+    program1_path = "./a.out" # TODO: 1つ目のプログラムのパスに書き換えてください
+    program2_path = "./b.out" # TODO: 2つ目のプログラムのパスに書き換えてください
+    num_tests = 100  # テストケースの数
+    # --- 設定項目ここまで ---
 
-def run_test(i):
-    if i%10 == 0:
-        print(i)
-    input_text = Input(i).to_str().strip()
-    p0 = subprocess.run([exe0], input=input_text, stdout=subprocess.PIPE, text=True)
-    res0 = p0.stdout.strip()
-    p1 = subprocess.run([exe1], input=input_text, stdout=subprocess.PIPE, text=True)
-    res1 = p1.stdout.strip()
-    if res0 != res1:
-        print("invalit case")
-        print(input_text)
-        print(exe0+" output: "+res0)
-        print(exe1+" output: "+res1)
-    
+    for i in range(num_tests):
+        # print(f"--- テストケース {i + 1}/{num_tests} ---")
+        random_input = generate_random_input()
+        # print(f"入力:\n{random_input.strip()}")
+
+        output1, error1 = run_program(program1_path, random_input)
+        output2, error2 = run_program(program2_path, random_input)
+
+        if error1:
+            print(f"プログラム1でエラーが発生しました:\n{error1}")
+        if error2:
+            print(f"プログラム2でエラーが発生しました:\n{error2}")
+
+        cnt_failed = 0
+
+        if output1 is not None and output2 is not None:
+            # 出力の前後の空白や改行をトリムして比較する例
+            processed_output1 = output1.strip()
+            processed_output2 = output2.strip()
+            # print(f"プログラム1の出力:\n{processed_output1}")
+            # print(f"プログラム2の出力:\n{processed_output2}")
+            # if processed_output1 == processed_output2:
+                # print("結果: PASSED ✅")
+            if processed_output1 != processed_output2:
+                print(f"--- テストケース {i + 1}/{num_tests} ---")
+                print(f"入力:\n{random_input.strip()}")
+                print(f"プログラム1の出力:\n{processed_output1}")
+                print(f"プログラム2の出力:\n{processed_output2}")
+                print("結果: FAILED ❌")
+                cnt_failed += 1
+                print("-" * 30 + "\n")
+    print("FAiLED COUNT: "+str(cnt_failed))
+
 if __name__ == "__main__":
-    # for i in range(run_num):
-    #     run_test(i)
-    #     if i%1000==0:
-    #         print("Done " + str(i) + "Case!!")
-    p = Pool(32) # プロセス数をxに設定
-    res = p.map(run_test, range(run_num)) 
+    main()
