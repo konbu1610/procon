@@ -1,0 +1,10 @@
+[package]
+name = "procon"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+proconio = "0.4.3"
+itertools = "0.10.3"
+superslice = "1.0.0"
+ac-library-rs = "0.1.1"

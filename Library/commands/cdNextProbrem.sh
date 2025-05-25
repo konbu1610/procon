@@ -3,5 +3,13 @@
 nxt=$(python3 `dirname ${0}`/nextProbDir.py `pwd`)
 echo $nxt
 cd "$nxt"
-code -g "main.cpp:26:5"
+if [ -f "main.cpp" ]; then
+    code -g "main.cpp:26:5"
+elif [ -f "main.rs" ]; then
+    code -g "main.rs:5:5"
+
+else
+    :
+fi
+
 # echo `pwd`

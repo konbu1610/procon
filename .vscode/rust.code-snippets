@@ -1,0 +1,11 @@
+{
+	"yes_no": {
+		"prefix": "yes_no",
+		"scope": "rust",
+		"body": [
+			"fn yes_no(f: bool) {",
+			"    println!(\"{}\", if f { \"Yes\" } else { \"No\" });",
+			"}"
+		]
+	}
+}
