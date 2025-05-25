@@ -59,3 +59,9 @@ Thumbs.db
 # a.out
 a.out
 
+
+
+# Added by cargo
+
+/target
+cargo.toml
