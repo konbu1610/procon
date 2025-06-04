@@ -6,7 +6,7 @@ cd "$nxt"
 if [ -f "main.cpp" ]; then
     code -g "main.cpp:26:5"
 elif [ -f "main.rs" ]; then
-    code -g "main.rs:5:5"
+    code -g "main.rs:5:9"
 
 else
     :

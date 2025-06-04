@@ -1,11 +1,181 @@
 {
-	"yes_no": {
-		"prefix": "yes_no",
-		"scope": "rust",
-		"body": [
-			"fn yes_no(f: bool) {",
-			"    println!(\"{}\", if f { \"Yes\" } else { \"No\" });",
-			"}"
-		]
-	}
+    "yes_no": {
+        "prefix": "yes_no",
+        "scope": "rust",
+        "body": [
+            "fn yes_no(f: bool) {",
+            "    println!(\"{}\", if f { \"Yes\" } else { \"No\" });",
+            "}"
+        ]
+    },
+    "dxy": {
+        "prefix": "dxy",
+        "scope": "rust",
+        "body": [
+            "let dxy = [(0, 1), (1, 0), (0, -1), (-1, 0)];",
+            "let out = |x: i32, y: i32, w: i32, h: i32| -> bool {",
+            "    return x < 0 || y < 0 || x >= w || y >= h;",
+            "};"
+        ]
+    },
+    "dijkstra": {
+        "prefix": "dijkstra",
+        "scope": "rust",
+        "body": [
+            "let inf = 1e18 as i64;",
+            "let dijkstra = |g: &Vec<Vec<(usize, i64)>>, s: usize| -> Vec<i64> {",
+            "    let n = g.len();",
+            "    let mut res = vec![inf; n];",
+            "    let mut que = BinaryHeap::<Reverse<(i64, usize)>>::new();",
+            "    que.push(Reverse((0, s)));",
+            "    res[s] = 0;",
+            "    while que.len() > 0 {",
+            "        let (d, u) = que.pop().unwrap().0;",
+            "        if d != res[u] {",
+            "            continue;",
+            "        }",
+            "        g[u].iter().for_each(|&(v, w)| {",
+            "            if res[v] > d + w {",
+            "                res[v] = d + w;",
+            "                que.push(Reverse((res[v], v)));",
+            "            }",
+            "        });",
+            "    }",
+            "    res",
+            "};"
+        ]
+    },
+    "make_graph": {
+        "prefix": "make_graph",
+        "scope": "rust",
+        "body": [
+            "let g = es.iter().fold(vec![vec![]; n], |mut acc, &(u, v, w)| {",
+            "    acc[u].push((v, w));",
+            "    acc[v].push((u, w));",
+            "    acc",
+            "});"
+        ]
+    },
+    "comb_mod": {
+        "prefix": "comb_mod",
+        "scope": "rust",
+        "body": [
+            "let comb_max = n * 2;",
+            "type Mint = ModInt1000000007;",
+            "let fact = (2..=comb_max).fold(vec![Mint::new(1); 2], |mut acc, i| {",
+            "    let f = acc[i - 1];",
+            "    acc.push(f * i);",
+            "    acc",
+            "});",
+            "let ifact = (2..=comb_max).fold(vec![Mint::new(1); 2], |mut acc, i| {",
+            "    let f = acc[i - 1];",
+            "    acc.push(f / i);",
+            "    acc",
+            "});",
+            "let comb = |n: usize, r: usize| -> Mint {",
+            "    assert!(n <= comb_max && r <= comb_max);",
+            "    if n < r {",
+            "        Mint::new(0)",
+            "    } else {",
+            "        fact[n] * ifact[r] * ifact[n - r]",
+            "    }",
+            "};"
+        ]
+    },
+    "scc": {
+        "prefix": "scc",
+        "scope": "rust",
+        "body": [
+            "fn scc(g: &[Vec<(usize, usize)>], rg: &[Vec<(usize, usize)>]) -> Vec<Vec<usize>> {",
+            "    let n = g.len();",
+            "    let mut cmp = vec![0; n];",
+            "    let mut ord = Vec::with_capacity(n);",
+            "    let mut used = vec![false; n];",
+            "",
+            "    (0..n).for_each(|v| {",
+            "        if !used[v] {",
+            "            scc_sub(g, v, &mut used, &mut ord);",
+            "        }",
+            "    });",
+            "",
+            "    let mut used = vec![false; n];",
+            "    let scc_count = ord.iter().rev().copied().fold(0, |current_scc_id, v| {",
+            "        if !used[v] {",
+            "            scc_sub2(rg, v, &mut used, &mut cmp, current_scc_id);",
+            "            current_scc_id + 1",
+            "        } else {",
+            "            current_scc_id",
+            "        }",
+            "    });",
+            "",
+            "    let mut components: Vec<Vec<usize>> = (0..scc_count).map(|_| Vec::new()).collect();",
+            "    cmp.iter().enumerate().for_each(|(node_index, &scc_id)| {",
+            "        components[scc_id].push(node_index);",
+            "    });",
+            "",
+            "    components",
+            "}",
+            "",
+            "fn scc_sub(g: &[Vec<(usize, usize)>], v: usize, used: &mut Vec<bool>, ord: &mut Vec<usize>) {",
+            "    used[v] = true;",
+            "    for &(u, _) in &g[v] {",
+            "        if !used[u] {",
+            "            scc_sub(g, u, used, ord);",
+            "        }",
+            "    }",
+            "    ord.push(v);",
+            "}",
+            "",
+            "fn scc_sub2(",
+            "    rg: &[Vec<(usize, usize)>],",
+            "    v: usize,",
+            "    used: &mut Vec<bool>,",
+            "    cmp: &mut Vec<usize>,",
+            "    scc_id: usize,",
+            ") {",
+            "    used[v] = true;",
+            "    cmp[v] = scc_id;",
+            "    for &(u, _) in &rg[v] {",
+            "        if !used[u] {",
+            "            scc_sub2(rg, u, used, cmp, scc_id);",
+            "        }",
+            "    }",
+            "}"
+        ]
+    },
+    "gcd": {
+        "prefix": "gcd",
+        "scope": "rust",
+        "body": [
+            "fn gcd(a: u64, b: u64) -> u64 {",
+            "    if b == 0 { a } else { gcd(b, a % b) }",
+            "}",
+            "fn gcd_vec(v: &Vec<u64>) -> u64 {",
+            "    v.iter().fold(v[0], |f, x| gcd(*x, f))",
+            "}",
+            "fn lcm(a: u64, b: u64) -> u64 {",
+            "    a / gcd(a, b) * b",
+            "}",
+            "fn lcm_vec(v: &Vec<u64>) -> u64 {",
+            "    v.iter().fold(v[0], |f, x| lcm(*x, f))",
+            "}"
+        ]
+    },
+    "rle": {
+        "prefix": "rle",
+        "scope": "rust",
+        "body": [
+            "fn rle<T: std::cmp::PartialEq + Clone>(v: &Vec<T>) -> Vec<(T, usize)> {",
+            "    let mut res: Vec<(T, usize)> = Vec::new();",
+            "    for vi in v {",
+            "        if res.is_empty() || res.last().unwrap().0 != *vi {",
+            "            res.push((vi.clone(), 1));",
+            "        } else {",
+            "            res.last_mut().unwrap().1 += 1;",
+            "        }",
+            "    }",
+            "    res",
+            "}"
+        ]
+    }
 }

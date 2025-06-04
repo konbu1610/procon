@@ -50,7 +50,7 @@ def main():
         task_id = None
         tasks = data.get("tasks")
         for task in tasks:
-            if task.get("label") == problem_label:
+            if task.get("directory").get("path") == problem_label:
                 task_id = task.get("id")
                 break
 
