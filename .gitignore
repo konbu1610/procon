@@ -4,8 +4,10 @@
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
 
-practice/
-contest/
+/practice/**
+!/practice/.gitkeep
+/contest/**
+!/contest/.gitkeep
 test/
 path/
 

@@ -4,13 +4,13 @@
             "name": "Mac",
             "includePath": [
                 "${workspaceFolder}/**",
-                "~/Documents/ac-library"
+                "~/Documents/code/ac-library"
             ],
             "defines": [],
             "macFrameworkPath": [],
-            "compilerPath": "/usr/local/bin/g++",
+            "compilerPath": "/opt/homebrew/bin/g++",
             "cStandard": "gnu23",
-            "intelliSenseMode": "macos-gcc-x64",
+            "intelliSenseMode": "macos-gcc-arm64",
             "compilerArgs": [
                 "-std=c++23"
             ],

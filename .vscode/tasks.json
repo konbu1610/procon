@@ -3,7 +3,7 @@
         {
             "type": "cppbuild",
             "label": "C/C++: g++ アクティブなファイルのビルド",
-            "command": "/usr/local/bin/g++",
+            "command": "/opt/homebrew/bin/g++",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
@@ -11,7 +11,7 @@
                 // "-o",
                 // "${fileDirname}/${fileBasenameNoExtension}",
                 "-I",
-                "~/Documents/ac-library"
+                "~/Documents/code/ac-library"
             ],
             "options": {
                 "cwd": "${fileDirname}"
@@ -28,7 +28,7 @@
         {
             "type": "cppbuild",
             "label": "C/C++: for procon",
-            "command": "/usr/local/bin/g++-14",
+            "command": "/opt/homebrew/bin/g++",
             "args": [
                 "-std=c++23",
                 "-fdiagnostics-color=always",
@@ -37,7 +37,7 @@
                 // "-o",
                 // "${fileDirname}/${fileBasenameNoExtension}",
                 "-I",
-                "~/Documents/ac-library"
+                "~/Documents/code/ac-library"
             ],
             "options": {
                 "cwd": "${fileDirname}"
