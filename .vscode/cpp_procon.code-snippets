@@ -1006,5 +1006,51 @@
             "    }",
             "};"
         ]
+    },
+    "dec_pll": {
+        "scope": "cpp",
+        "prefix": "dec_pll",
+        "body": "using ${1:P} = pair<ll, ll>;"
+    },
+    "dec_ldouble": {
+        "scope": "cpp",
+        "prefix": "dec_ldouble",
+        "body": "using ${1:D} = long double;"
+    },
+    "dec_lint": {
+        "scope": "cpp",
+        "prefix": "dec_lint",
+        "body": "using lint = ${1:lint} = __int128_t;"
+    },
+    "input_graph_nm": {
+        "scope": "cpp",
+        "prefix": "input_graph_nm",
+        "body": [
+            "int n, m;",
+            "cin >> n >> m;",
+            "vector<vi> es(n);",
+            "rep(i, m) {",
+            "    int a, b;",
+            "    cin >> a >> b;",
+            "    --a; --b;;",
+            "    es[a].emplace_back(b);",
+            "    es[b].emplace_back(a);",
+            "}"
+        ]
+    },
+    "popcount": {
+        "scope": "cpp",
+        "prefix": "popcount",
+        "body": "__builtin_popcount(${1:a})"
+    },
+    "for_auto": {
+        "scope": "cpp",
+        "prefix": "forauto",
+        "body": "for(auto&& ${1:a} : ${2:v})"
+    },
+    "for_auto_and": {
+        "scope": "cpp",
+        "prefix": "forauto_and",
+        "body": "for(auto& ${1:a} : ${2:v})"
     }
 }

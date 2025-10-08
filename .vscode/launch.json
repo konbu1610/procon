@@ -71,8 +71,8 @@
             "environment": [],
             "externalConsole": false,
             "MIMode": "gdb",
-            "miDebuggerPath": "/usr/local/bin/gdb",
-            "miDebuggerArgs": "-q -ex quit; wait() { fg >/dev/null; }; /usr/local/bin/gdb -q --interpreter=mi",
+            "miDebuggerPath": "/opt/homebrew/bin/gdb",
+            "miDebuggerArgs": "-q -ex quit; wait() { fg >/dev/null; }; /opt/homebrew/bin/gdb -q --interpreter=mi",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",

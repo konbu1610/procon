@@ -59,7 +59,9 @@
         "typeindex": "cpp",
         "chrono": "cpp",
         "iomanip": "cpp",
-        "*.tcc": "cpp"
+        "*.tcc": "cpp",
+        "flat_map": "cpp",
+        "flat_set": "cpp"
     },
     "editor.formatOnSave": true,
     "C_Cpp.errorSquiggles": "disabled",
