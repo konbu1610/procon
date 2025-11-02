@@ -1020,7 +1020,7 @@
     "dec_lint": {
         "scope": "cpp",
         "prefix": "dec_lint",
-        "body": "using lint = ${1:lint} = __int128_t;"
+        "body": "using ${1:lint} = __int128_t;"
     },
     "input_graph_nm": {
         "scope": "cpp",
@@ -1038,6 +1038,16 @@
             "}"
         ]
     },
+    "input_grid": {
+        "scope": "cpp",
+        "prefix": "input_grid",
+        "body": [
+            "int ${1:h}, ${2:w};",
+            "cin >> ${1:h} >> ${2:w};",
+            "vector<string> ${3:s}(${1:h});",
+            "rep(i, ${1:h}) cin >> ${3:s}[i];"
+        ]
+    },
     "popcount": {
         "scope": "cpp",
         "prefix": "popcount",
@@ -1052,5 +1062,44 @@
         "scope": "cpp",
         "prefix": "forauto_and",
         "body": "for(auto& ${1:a} : ${2:v})"
+    },
+    "Rolling_Hash": {
+        "scope": "cpp",
+        "prefix": "rolling_hash",
+        "body": [
+            "using ull = unsigned long long;",
+            "",
+            "struct RollingHash {",
+            "    using m1 = modint1000000007;",
+            "    using m2 = static_modint<1000000009>;",
+            "    using ull = unsigned long long;",
+            "    vector<m1> h1, p1;",
+            "    vector<m2> h2, p2;",
+            "    m1 b1;",
+            "    m2 b2;",
+            "    const int n;",
+            "    RollingHash(const string& s) :n(s.size()), h1(s.size() + 1), p1(s.size() + 1), h2(s.size() + 1), p2(s.size() + 1), b1(100007), b2(100009) {",
+            "        build(s);",
+            "    }",
+            "    void build(const string& s) {",
+            "        p1[0] = 1;",
+            "        p2[0] = 1;",
+            "        rep(i, n) {",
+            "            p1[i + 1] = p1[i] * b1;",
+            "            p2[i + 1] = p2[i] * b2;",
+            "            h1[i + 1] = h1[i] * b1 + s[i];",
+            "            h2[i + 1] = h2[i] * b2 + s[i];",
+            "        }",
+            "    }",
+            "    ull get_hash(int l, int r) {",
+            "        m1 r1 = h1[r] - h1[l] * p1[r - l];",
+            "        m2 r2 = h2[r] - h2[l] * p2[r - l];",
+            "        ull res = (ull)r1.val();",
+            "        res <<= 32;",
+            "        res += r2.val();",
+            "        return res;",
+            "    }",
+            "};",
+        ]
     }
 }
