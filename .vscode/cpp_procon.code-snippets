@@ -1,9 +1,4 @@
 {
-    // Place your snippets for cpp here. Each snippet is defined under a snippet name and has a prefix, body and 
-    // description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
-    // $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
-    // same ids are connected.
-    // Example:
     "Print to console": {
         "scope": "cpp",
         "prefix": "template",
@@ -230,7 +225,7 @@
             "        else if(r[x] == r[y]) r[x]++;",
             "        d[x] += d[y];",
             "        d[y] = x;",
-            "        val[x]+=val[y]",
+            "        val[x]+=val[y];",
             "        --m;",
             "        return true;",
             "    }",
@@ -447,7 +442,7 @@
         "prefix": "factrize",
         "scope": "cpp",
         "body": [
-            "using Facts = map<ll, int>; ",
+            "using Facts = map<ll, int>;",
             "void factrize(ll n, Facts& mp) {",
             "  if(n < 2) return;",
             "  ll m = sqrt(n);",
@@ -463,8 +458,8 @@
             "}"
         ]
     },
-    "zaatu": {
-        "prefix": "zaatu",
+    "zaatu_map": {
+        "prefix": "zaatu_map",
         "scope": "cpp",
         "body": [
             "template<typename T>",
@@ -479,6 +474,22 @@
             "    return {mp, r};",
             "}"
         ]
+    },
+    "zaatu_bip": {
+      "prefix": "zaatu_bip",
+      "scope": "cpp",
+      "body": [
+          "template <typename T>",
+          "pair<vector<T>, vector<T>> zaatu(vector<T> a) {",
+          "    int n = a.size();",
+          "    vi rev = a;",
+          "    sort(all(rev));",
+          "    rev.erase(unique(all(rev)), rev.end());",
+          "    vi z(n);",
+          "    rep(i, n) z[i] = lower_bound(all(rev), a[i]) - rev.begin();",
+          "    return {z, rev};",
+          "}"
+      ]
     },
     "output_array": {
         "prefix": "output_array",
@@ -624,7 +635,7 @@
         "prefix": "dig",
         "scope": "cpp",
         "body": [
-            "auto dig = [](int x)",
+            "auto dig = [](ll x)",
             "{",
             "    int res = 0;",
             "    while (x > 0) {",
@@ -689,7 +700,7 @@
             "        else res.back().emplace_back(t);",
             "    }",
             "    return res;",
-            "};"
+            "}"
         ]
     },
     "is_palindrome": {
@@ -765,7 +776,7 @@
             "    }",
             "    update(l, r);",
             "    erace_l(l);",
-            "}",
+            "}"
         ]
     },
     "DynamicLazySegtree": {
@@ -855,7 +866,7 @@
             "            cout << \"(\" << seg[i].first << \", \" << seg[i].second << \") : \" << val[i] << \", \" << lazy[i] << \":(\" << lid[i] << \", \" << rid[i] << \")\\n\";",
             "        }",
             "    }",
-            "};",
+            "};"
         ],
         "description": "DynamicLazySegtree"
     },
@@ -878,7 +889,7 @@
             "S mapping(F f, Seg sx, S x) { return f + x; }",
             "F composition(F f, F g) { return f + g; }",
             "F id() { return 0; }",
-            "S ini() { return 0; }",
+            "S ini() { return 0; }"
         ],
         "description": "区間加算・最小値取得"
     },
@@ -896,7 +907,7 @@
             "S mapping(F f, Seg sx, S x) { return f + x; }",
             "F composition(F f, F g) { return f + g; }",
             "F id() { return 0; }",
-            "S ini() { return 0; }",
+            "S ini() { return 0; }"
         ],
         "description": "区間加算・最大値取得"
     },
@@ -932,7 +943,7 @@
             "S e() { return -INF; }",
             "S mapping(F f, Seg, S x) { return (f == ID ? x : f); }",
             "F composition(F f, F g) { return (f == ID ? g : f); }",
-            "F id() { return ID; }",
+            "F id() { return ID; }"
         ],
         "description": "区間更新・最大値取得"
     },
@@ -947,7 +958,7 @@
             "S e() { return 0; }",
             "S mapping(F f, Seg s, S x) { return x + f * S(s.second - s.first); }",
             "F composition(F f, F g) { return f + g; }",
-            "F id() { return 0; }",
+            "F id() { return 0; }"
         ],
         "description": "区間加算・区間和"
     },
@@ -966,7 +977,7 @@
             "    return x;",
             "}",
             "F composition(F f, F g) { return (f == ID ? g : f); }",
-            "F id() { return ID; }",
+            "F id() { return ID; }"
         ],
         "description": "区間更新・区間和"
     },
@@ -1099,7 +1110,96 @@
             "        res += r2.val();",
             "        return res;",
             "    }",
-            "};",
+            "    }"
         ]
-    }
+    },
+    "UnionFindValueSet": {
+        "scope" : "cpp",
+        "prefix" : "ufvs",
+        "body" : [
+            "struct UF { // ABC451F",
+            "    int n;",
+            "    int m;",
+            "    vi d, r, val;",
+            "    vector<vector<int>> vec;",
+            "    UF(int n) : n(n), m(n), d(n, -1), r(n, 0), val(n, 0), vec(n, vector<int>(1)) {",
+            "        rep(i, n) vec[i][0] = i;",
+            "    }",
+            "    int root(int i) {",
+            "        if (d[i] < 0) return i;",
+            "        return d[i] = root(d[i]);",
+            "    }",
+            "    bool same(int x, int y) {",
+            "        return root(x) == root(y);",
+            "    }",
+            "    bool unite(int x, int y) {",
+            "        x = root(x);",
+            "        y = root(y);",
+            "        if (x == y) return false;",
+            "        if (r[x] < r[y]) swap(x, y);",
+            "        else if (r[x] == r[y]) r[x]++;",
+            "        d[x] += d[y];",
+            "        d[y] = x;",
+            "        val[x] += val[y];",
+            "        val[y] = 0;",
+            "        --m;",
+            "        for (auto&& z : vec[y]) vec[x].emplace_back(z);",
+            "        vec[y].clear();",
+            "        return true;",
+            "    }",
+            "    int size(int i) {",
+            "        return -d[root(i)];",
+            "    }",
+            "    int size() {",
+            "        return m;",
+            "    }",
+            "};"
+        ]
+    },
+    "mo_algo": {
+        "scope" : "cpp",
+        "prefix" : "mo_algo",
+        "body" : [
+            "struct Query {",
+            "    int l, r, b, id;",
+            "    Query() : l(-1), r(-1), b(-1), id(-1) {}",
+            "    Query(int L, int R, int id) : l(L), r(R), b(L / sq), id(id) {}",
+            "    bool operator<(const Query& rhs) const {",
+            "        if (b != rhs.b) return b < rhs.b;",
+            "        return b & 1 ? r > rhs.r : r < rhs.r;",
+            "    }",
+            "};",
+            "vector<Query> qs(q);",
+            "rep(i, q) {",
+            "    int l, r;",
+            "    cin >> l >> r;",
+            "    --l;",
+            "    --r;",
+            "    qs[i] = Query(l, r, i);",
+            "}",
+            "sort(all(qs));",
+            "",
+            "vi ans(q);",
+            "int x = 0;",
+            "vi cnt(n + 1);",
+            "",
+            "auto add = [&](int i) {",
+            "    if (cnt[c[i]] == 0) ++x;",
+            "    cnt[c[i]]++;",
+            "};",
+            "auto rem = [&](int i) {",
+            "    if (cnt[c[i]] == 1) --x;",
+            "    cnt[c[i]]--;",
+            "};",
+            "",
+            "int L = 0, R = -1;",
+            "for (auto&& [l, r, _, id] : qs) {",
+            "    while (L > l) add(--L);",
+            "    while (R < r) add(++R);",
+            "    while (L < l) rem(L++);",
+            "    while (R > r) rem(R--);",
+            "    ans[id] = x;",
+            "}"
+        ]
+      }
 }

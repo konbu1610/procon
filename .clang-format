@@ -1,0 +1,33 @@
+# .clang-format
+BasedOnStyle: LLVM
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 0
+
+# --- 行数を節約するための設定 ---
+# if文を1行にまとめる (もしこれでおかしくなる場合は true を指定)
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+# ループを1行にまとめる
+AllowShortLoopsOnASingleLine: true
+# 短いブロックを1行にまとめる
+AllowShortBlocksOnASingleLine: Always
+# 短い関数を1行にまとめる
+AllowShortFunctionsOnASingleLine: All
+# ラムダ式を1行にまとめる
+AllowShortLambdasOnASingleLine: All
+# 中括弧を前の行に繋げる
+BreakBeforeBraces: Attach
+
+# --- 競プロでおすすめの設定 ---
+NamespaceIndentation: None
+CompactNamespaces: true
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+Cpp11BracedListStyle: true
+
+# --- 既存の設定を維持 ---
+IncludeBlocks: Preserve
+SortIncludes: false

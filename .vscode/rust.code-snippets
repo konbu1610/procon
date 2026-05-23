@@ -159,7 +159,7 @@
         "prefix": "rle",
         "scope": "rust",
         "body": [
-            "pub fn rle<T: std::cmp::PartialEq + Clone>(v: &Vec<T>) -> Vec<(T, usize)> {",
+            "fn rle<T: std::cmp::PartialEq + Clone>(v: &Vec<T>) -> Vec<(T, usize)> {",
             "    let mut res: Vec<(T, usize)> = Vec::new();",
             "    for vi in v {",
             "        if res.is_empty() || res.last().unwrap().0 != *vi {",
@@ -436,6 +436,19 @@
             "        Bit(!0)",
             "    } // 全ビット1",
             "}",
+        ]
+    },
+    "sort_idx": {
+        "prefix": "sort_idx",
+        "scope": "rust",
+        "body": [
+            "let idx = ${1:a}",
+            "    .iter()",
+            "    .copied()",
+            "    .enumerate()",
+            "    .sorted_by(|a, b| if a.1 != b.1{a.1.cmp(&b.1)} else {a.0.cmp(&b.0)})",
+            "    .map(|(i, a)| i)",
+            "    .collect_vec();",
         ]
     }
 }
