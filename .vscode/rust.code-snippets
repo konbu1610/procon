@@ -123,7 +123,7 @@
             "}",
             "let sum2d = |ly: usize, lx: usize, ry: usize, rx: usize| {",
             "    cum2d[ry][rx] - cum2d[ry][lx] - cum2d[ly][rx] + cum2d[ly][lx]",
-            "};",
+            "};"
         ]
     },
     "print_ans": {
@@ -152,7 +152,7 @@
             "            q.push_back((ny, nx));",
             "        }",
             "    }",
-            "}",
+            "}"
         ]
     },
     "rle": {
@@ -169,7 +169,7 @@
             "        }",
             "    }",
             "    res",
-            "}",
+            "}"
         ]
     },
     "lis": {
@@ -192,7 +192,7 @@
             "        dp[k] = v.clone();",
             "    }",
             "    dp.partition_point(|x| *x < inf)",
-            "}",
+            "}"
         ]
     },
     "scc": {
@@ -247,7 +247,7 @@
             "            scc_sub2(rg, u, used, cmp, scc_id);",
             "        }",
             "    }",
-            "}",
+            "}"
         ]
     },
     "lca": {
@@ -330,7 +330,7 @@
             "        let lca = self.get_lca(u, v);",
             "        self.depth[u] + self.depth[v] - 2 * self.depth[lca]",
             "    }",
-            "}",
+            "}"
         ]
     },
     "Matrix": {
@@ -435,7 +435,7 @@
             "    fn one() -> Self {",
             "        Bit(!0)",
             "    } // 全ビット1",
-            "}",
+            "}"
         ]
     },
     "sort_idx": {
@@ -448,7 +448,7 @@
             "    .enumerate()",
             "    .sorted_by(|a, b| if a.1 != b.1{a.1.cmp(&b.1)} else {a.0.cmp(&b.0)})",
             "    .map(|(i, a)| i)",
-            "    .collect_vec();",
+            "    .collect_vec();"
         ]
     }
 }

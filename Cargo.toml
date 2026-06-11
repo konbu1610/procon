@@ -1,3 +1,31 @@
+[[bin]]
+name = "abc461_a"
+path = "contest/rust_abc461/a/main.rs"
+
+[[bin]]
+name = "abc461_b"
+path = "contest/rust_abc461/b/main.rs"
+
+[[bin]]
+name = "abc461_c"
+path = "contest/rust_abc461/c/main.rs"
+
+[[bin]]
+name = "abc461_d"
+path = "contest/rust_abc461/d/main.rs"
+
+[[bin]]
+name = "abc461_e"
+path = "contest/rust_abc461/e/main.rs"
+
+[[bin]]
+name = "abc461_f"
+path = "contest/rust_abc461/f/main.rs"
+
+[[bin]]
+name = "abc461_g"
+path = "contest/rust_abc461/g/main.rs"
+
 [package]
 name = "procon"
 version = "0.1.0"
