@@ -4,8 +4,17 @@ import json
 import shutil
 import subprocess
 import sys
+import argparse
 
 def main():
+    parser = argparse.ArgumentParser(description="Build Rust problem and move binary")
+    parser.add_argument(
+        "--no-overflow-panic", "-n",
+        action="store_true",
+        help="Compile without panicking on integer/usize overflow"
+    )
+    args, unknown = parser.parse_known_args()
+
     # スクリプト自身の絶対パスから 'procon' ディレクトリを特定
     script_full_path = os.path.abspath(__file__)
     script_dir = os.path.dirname(script_full_path)
@@ -73,7 +82,19 @@ def main():
     # 7. cargo build コマンドを構築して実行
     # Cargoに常に色付き出力を強制する
     build_command = ["cargo", "build", "--bin", cargo_bin_name, "--color", "always"]
-    print(f"INFO: コマンド実行: `{' '.join(build_command)}` (in directory: `{cargo_project_root}`)")
+
+    # オプションでusizeオーバーフローによるパニックを防止する場合、RUSTFLAGS環境変数を設定する
+    env = os.environ.copy()
+    if args.no_overflow_panic:
+        existing_rustflags = env.get("RUSTFLAGS", "")
+        if existing_rustflags:
+            env["RUSTFLAGS"] = f"{existing_rustflags} -C overflow-checks=off"
+        else:
+            env["RUSTFLAGS"] = "-C overflow-checks=off"
+        print("INFO: usizeのオーバーフローでパニックしないようにコンパイルします。")
+        print(f"INFO: コマンド実行: RUSTFLAGS=\"{env['RUSTFLAGS']}\" `{' '.join(build_command)}` (in directory: `{cargo_project_root}`)")
+    else:
+        print(f"INFO: コマンド実行: `{' '.join(build_command)}` (in directory: `{cargo_project_root}`)")
 
     try:
         # check=False にして、エラー時もプロセス情報を取得できるようにする
@@ -81,6 +102,7 @@ def main():
         process = subprocess.run(
             build_command,
             cwd=cargo_project_root, # ビルドコンテキストは個別のCargo.tomlがある場所
+            env=env,                # 環境変数を渡す
             capture_output=True,    # stdout と stderr をキャプチャ
             check=False             # 終了コードが0でなくても例外を発生させない
         )
