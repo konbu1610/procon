@@ -480,12 +480,12 @@
       "scope": "cpp",
       "body": [
           "template <typename T>",
-          "pair<vector<T>, vector<T>> zaatu(vector<T> a) {",
+          "pair<vector<T>, vector<int>> zaatu(vector<T> a) {",
           "    int n = a.size();",
-          "    vi rev = a;",
+          "    auto rev = a;",
           "    sort(all(rev));",
           "    rev.erase(unique(all(rev)), rev.end());",
-          "    vi z(n);",
+          "    vector<int> z(n);",
           "    rep(i, n) z[i] = lower_bound(all(rev), a[i]) - rev.begin();",
           "    return {z, rev};",
           "}"
