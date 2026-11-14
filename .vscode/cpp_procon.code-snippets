@@ -41,6 +41,7 @@
             "    cin.tie(0);",
             "    ios::sync_with_stdio(false);",
             "    int t = 1;",
+            "    // multi-testcase",
             "    // cin >> t;",
             "    rep(ti, t) solve();",
             "    return 0;",

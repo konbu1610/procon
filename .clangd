@@ -7,6 +7,10 @@ CompileFlags:
     # ▼ システム標準のヘッダを読み込まない設定（コンフリクト防止）
     - "-nostdinc"
     - "-nostdinc++"
+    # ▼ ついでに deprecated の警告も消しておきましょう
+    - "-Wno-deprecated-builtins"
+
+    # MacOS用
     - "-I/opt/homebrew/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/aarch64-apple-darwin24/15/../../../../../../include/c++/15"
     - "-I/opt/homebrew/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/aarch64-apple-darwin24/15/../../../../../../include/c++/15/aarch64-apple-darwin24"
     - "-I/opt/homebrew/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/aarch64-apple-darwin24/15/../../../../../../include/c++/15/backward"
@@ -14,13 +18,20 @@ CompileFlags:
     - "-I/opt/homebrew/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/aarch64-apple-darwin24/15/include-fixed"
     - "-I/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk/usr/include"
     - "-I/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk/System/Library/Frameworks"
-    
-    - "-I/Users/konbu1610/Documents/code/ac-library"
 
+    - "-I/Users/konbu1610/Documents/code/ac-library"
     # ▼ 追加：__float128 を long double に置き換える魔法
     - "-D__float128=long double"
-    # ▼ ついでに deprecated の警告も消しておきましょう
-    - "-Wno-deprecated-builtins"
+    
+    # Ubuntu用
+    # - "-I/home/konbu1610/Documents/ac-library"
+    # - "-I/usr/include/c++/14"
+    # - "-I/usr/include/x86_64-linux-gnu/c++/14"
+    # - "-I/usr/include/c++/14/backward"
+    # - "-I/usr/lib/gcc/x86_64-linux-gnu/14/include"
+    # - "-I/usr/local/include"
+    # - "-I/usr/include/x86_64-linux-gnu"
+    # - "-I/usr/include"
 
 Index:
   Background: Build
