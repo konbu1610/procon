@@ -450,5 +450,12 @@
             "    .map(|(i, a)| i)",
             "    .collect_vec();"
         ]
+    },
+    "output_ans": {
+        "prefix": "oa",
+        "scope": "rust",
+        "body": [
+            "println!(\"{}\", ${1:ans});"
+        ]
     }
-}
+  }
